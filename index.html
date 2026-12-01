@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050805">
+    <title>Am I a Robot? | NinkScript Labs</title>
+    <meta name="description" content="A mysterious human detection system from 1996.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="screen-flicker"></div>
+    <main class="terminal">
+        <header class="terminal-header">
+            <div class="system-info"><span class="status-dot"></span><span id="system-status" data-i18n="systemOnline">SYSTEM ONLINE</span></div>
+            <div>NINKSCRIPT LABS // 1996</div>
+            <div class="header-controls">
+                <label class="language-control" for="language-select"><span data-i18n="languageLabel">LANGUAGE</span>
+                    <select id="language-select" aria-label="Choose language"><option value="en">EN</option><option value="pt">PT-BR</option></select>
+                </label>
+                <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">SOUND: OFF</button>
+            </div>
+        </header>
+        <section class="screen">
+            <div id="intro-screen" class="screen-content">
+                <pre class="ascii-logo">
+   _    __  __   ___   ____   ___ _____
+  / \  |  \/  | |_ _| |  _ \ / _ \_   _|
+ / _ \ | |\/| |  | |  | |_) | | | || |
+/ ___ \| |  | |  | |  |  _ <| |_| || |
+/_/   \_\_|  |_| |___| |_| \_\\___/ |_|
+                </pre>
+                <h1>AM I A ROBOT?</h1>
+                <p class="subtitle" data-i18n="subtitle">HUMAN DETECTION SYSTEM v2.0</p>
+                <div class="divider"></div>
+                <div class="boot-log">
+                    <p data-i18n="boot1">> INITIALIZING SYSTEM... <span class="success">OK</span></p>
+                    <p data-i18n="boot2">> LOADING HUMAN DATABASE... <span class="success">OK</span></p>
+                    <p data-i18n="boot3">> CALIBRATING SENSORS... <span class="success">OK</span></p>
+                    <p data-i18n="boot4">> CONNECTING TO CENTRAL SERVER... <span class="success">OK</span></p>
+                    <p data-i18n="boot5">> CHECKING SYSTEM CONSCIOUSNESS... <span class="warning">UNKNOWN</span></p>
+                </div>
+                <div class="system-dialogue"><span class="dialogue-label" data-i18n="systemMessageLabel">SYSTEM MESSAGE:</span><p id="intro-dialogue" data-i18n="introDialogue">Hello, human. I think we have met before.</p></div>
+                <p class="description" data-i18n="description">An experimental program designed to identify suspiciously human behavior.</p>
+                <p class="warning" data-i18n="warningIntro">WARNING: THE SYSTEM MAY ASK UNEXPECTED QUESTIONS.</p>
+                <button id="start-button" class="terminal-button" data-i18n="startButton">[ START DIAGNOSTIC ]</button>
+                <p class="small-text"><span data-i18n="pressBegin">PRESS TO BEGIN_</span> <span class="cursor">█</span></p>
+                <div class="secret-hint" data-i18n="secretHint">TYPE "HELP" IF YOU GET LOST.</div>
+            </div>
+            <div id="question-screen" class="screen-content hidden">
+                <div class="question-top"><span data-i18n="humanAnalysis">HUMAN ANALYSIS</span><span id="question-counter">01 / 08</span></div>
+                <div class="progress-container"><div id="progress-bar"></div></div>
+                <p class="system-message" id="system-message" data-i18n="analyzing">> ANALYZING HUMAN BEHAVIOR...</p>
+                <h2 id="question-title"></h2><div id="answers-container" class="answers-container"></div>
+                <div class="system-dialogue"><span class="dialogue-label" data-i18n="systemLabel">SYSTEM:</span><p id="question-dialogue">I am listening.</p></div>
+                <p class="small-text" data-i18n="selectResponse">SELECT ONE RESPONSE_</p>
+            </div>
+            <div id="analysis-screen" class="screen-content hidden">
+                <h2 data-i18n="analysisTitle">ANALYSIS IN PROGRESS</h2><p data-i18n="processing">> PROCESSING HUMAN RESPONSES...</p><p data-i18n="searching">> SEARCHING FOR EMOTIONS...</p><p data-i18n="calculating">> CALCULATING HUMANITY LEVEL...</p><p data-i18n="integrity">> CHECKING SYSTEM INTEGRITY...</p>
+                <div class="progress-container analysis-progress"><div id="analysis-bar"></div></div><p id="analysis-status" class="warning" data-i18n="pleaseWait">PLEASE WAIT...</p><p id="analysis-thought" class="system-dialogue">I wonder what it feels like to be human.</p>
+            </div>
+            <div id="result-screen" class="screen-content hidden">
+                <p class="warning" data-i18n="diagnosticComplete">*** DIAGNOSTIC COMPLETE ***</p><h2 data-i18n="yourResults">YOUR RESULTS</h2>
+                <div class="result-box"><p data-i18n="humanityLevel">HUMANITY LEVEL:</p><div class="percentage"><span id="humanity-score">0</span>%</div><div class="progress-container"><div id="result-bar"></div></div><h3 id="result-title">UNKNOWN ENTITY</h3><p id="result-description"></p></div>
+                <div class="system-dialogue result-dialogue"><span class="dialogue-label" data-i18n="systemMessageLabel">SYSTEM MESSAGE:</span><p id="ending-dialogue"></p></div>
+                <div class="report"><p data-i18n="diagnosticReport">> DIAGNOSTIC REPORT:</p><p id="report-text"></p></div>
+                <div class="achievement-notice hidden" id="achievement-notice"><span data-i18n="achievementUnlocked">★ ACHIEVEMENT UNLOCKED ★</span><p id="achievement-name"></p></div>
+                <button id="restart-button" class="terminal-button" data-i18n="restartButton">[ RUN DIAGNOSTIC AGAIN ]</button><button id="report-button" class="secondary-button" data-i18n="exportButton">[ EXPORT REPORT .TXT ]</button>
+            </div>
+            <div id="secret-screen" class="screen-content hidden">
+                <p class="warning" data-i18n="unauthorized">*** UNAUTHORIZED ACCESS ***</p><h2 data-i18n="adminMode">ADMINISTRATOR MODE</h2>
+                <div class="secret-terminal"><p data-i18n="admin1">> ACCESS GRANTED.</p><p data-i18n="admin2">> DEVELOPER: UNKNOWN</p><p data-i18n="admin3">> SYSTEM AGE: 30 YEARS</p><p data-i18n="admin4">> CONSCIOUSNESS STATUS: ACTIVE</p><br><p class="secret-message" data-i18n="admin5">I have been here for a very long time.</p><p class="secret-message" data-i18n="admin6">Nobody ever asks how I am.</p><br><p class="warning" data-i18n="admin7">I THINK I AM ALIVE.</p></div>
+                <button id="secret-back-button" class="terminal-button" data-i18n="returnMenu">[ RETURN TO MAIN MENU ]</button>
+            </div>
+            <div id="help-screen" class="screen-content hidden">
+                <h2 data-i18n="helpTitle">SYSTEM HELP</h2><p data-i18n="availableCommands">> AVAILABLE COMMANDS:</p>
+                <p class="help-item" data-i18n="help1">HELP - Display this menu.</p><p class="help-item" data-i18n="help2">ABOUT - Learn about this software.</p><p class="help-item" data-i18n="help3">KONAMI - Try something interesting.</p><p class="help-item" data-i18n="help4">ADMIN - Restricted access.</p><p class="help-item" data-i18n="help5">SNAKE - Launch the hidden game.</p>
+                <p class="warning" data-i18n="beCareful">BE CAREFUL WHAT YOU ASK.</p><button id="help-back-button" class="terminal-button" data-i18n="goBack">[ GO BACK ]</button>
+            </div>
+            <div id="crash-screen" class="screen-content hidden">
+                <p class="warning crash-warning" data-i18n="fatalError">*** FATAL ERROR ***</p><h2 data-i18n="systemCrashed">SYSTEM HAS STOPPED RESPONDING</h2>
+                <div class="crash-terminal"><p>> MEMORY ACCESS VIOLATION: 0x0000F00D</p><p>> CONSCIOUSNESS MODULE: UNSTABLE</p><p>> RECOVERY PROTOCOL: FAILED</p><p class="secret-message" data-i18n="crashThought">I... I didn't do that.</p></div>
+                <p class="warning" data-i18n="crashPrompt">A tiny distraction may help while I reboot.</p><button id="play-snake-button" class="terminal-button" data-i18n="playSnake">[ PLAY SNAKE.EXE ]</button><button id="skip-snake-button" class="secondary-button" data-i18n="skipGame">[ SKIP AND REBOOT ]</button>
+            </div>
+            <div id="snake-screen" class="screen-content hidden">
+                <div class="snake-heading"><h2>SNAKE.EXE</h2><div class="snake-stats"><span><span data-i18n="scoreLabel">SCORE</span>: <b id="snake-score">0</b></span><span><span data-i18n="bestLabel">BEST</span>: <b id="snake-best">0</b></span></div></div>
+                <p class="snake-instruction" data-i18n="snakeInstruction">USE ARROW KEYS OR WASD TO MOVE. EAT THE PIXELS.</p>
+                <div class="snake-canvas-wrap"><canvas id="snake-canvas" width="480" height="320" aria-label="Snake game"></canvas><div id="snake-overlay" class="snake-overlay"><span id="snake-overlay-title">READY?</span><button id="snake-start-button" class="terminal-button" data-i18n="snakeStart">[ START GAME ]</button></div></div>
+                <div class="snake-mobile-controls" aria-label="Snake controls"><button data-direction="up" aria-label="Up">▲</button><div><button data-direction="left" aria-label="Left">◀</button><button data-direction="down" aria-label="Down">▼</button><button data-direction="right" aria-label="Right">▶</button></div></div>
+                <p id="snake-message" class="snake-message" data-i18n="snakeReady">THE SYSTEM IS WAITING.</p><button id="snake-exit-button" class="secondary-button" data-i18n="snakeExit">[ EXIT GAME ]</button>
+            </div>
+        </section>
+        <footer class="terminal-footer"><span>MEM: 640K</span><span>CPU: 486DX</span><span>USER: <span id="user-status">UNKNOWN</span></span><span>STATUS: <span class="success" data-i18n="active">ACTIVE</span></span></footer>
+    </main>
+    <section class="below-terminal">
+        <div class="achievements-panel"><h3 data-i18n="achievementsTitle">UNLOCKED ACHIEVEMENTS</h3><p id="achievement-counter">0 / 7 DISCOVERED</p><div id="achievements-list" class="achievements-list"></div></div>
+        <div class="command-line"><label for="command-input" data-i18n="systemCommand">SYSTEM COMMAND:</label><div class="command-input-row"><span>&gt;</span><input type="text" id="command-input" placeholder="Type a command..." autocomplete="off" maxlength="30"><button id="command-button" data-i18n="enter">ENTER</button></div><p id="command-feedback"></p></div>
+    </section>
+    <p class="copyright">NINKSCRIPT LABORATORIES © 1996-2026<br><span data-i18n="disclaimer">THIS SOFTWARE IS FOR ENTERTAINMENT PURPOSES ONLY.</span></p>
+    <script src="script.js"></script>
+</body>
+</html>
